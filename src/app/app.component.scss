@@ -1,0 +1,33 @@
+.app-header {
+  background: #007bff;
+  color: #fff;
+  padding: 16px;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-content {
+  padding: 20px;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-footer {
+  background: #f1f3f5;
+  color: #555;
+  text-align: center;
+  padding: 12px;
+  font-size: 0.9rem;
+  border-top: 1px solid #ddd;
+}
+
+

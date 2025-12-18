@@ -1,0 +1,83 @@
+<div class="container">
+  <h1 class="card-title">{{ title }}</h1>
+
+  <form
+    *ngIf="assessmentForm && questions?.length"
+    [formGroup]="assessmentForm"
+    (ngSubmit)="onSubmitAssessment()"
+  >
+    <div>
+      <h2>1. Personal & Professional Details</h2>
+      <div class="form-group">
+        <label for="userName">👤 Full Name:</label>
+        <input
+          type="text"
+          id="userName"
+          name="userName"
+          formControlName="userName"
+          required
+        />
+        <div class="debug" *ngIf="assessmentForm?.get('userName') as uc">
+          <small *ngIf="uc.invalid && (uc.touched || uc.dirty)"
+            >Invalid: {{ uc.errors | json }} — value: "{{ uc.value }}"</small
+          >
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="email">📧 Email ID:</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          formControlName="email"
+          required
+        />
+      </div>
+      <div class="form-group">
+        <label for="contact">📞 Contact Number:</label>
+        <input
+          type="text"
+          id="contact"
+          name="contact"
+          formControlName="contact"
+          required
+        />
+      </div>
+      <div class="form-group">
+        <label for="profession">🛠️ Profession/Role:</label>
+        <input
+          type="text"
+          id="profession"
+          name="profession"
+          formControlName="profession"
+          required
+        />
+      </div>
+      <div class="form-group">
+        <label for="company">🏢 Company:</label>
+        <input type="text" id="company" formControlName="company" required />
+      </div>
+    </div>
+
+    <div>
+      <h2>
+        2. Kubernetes Core Concepts Quiz ({{ questions.length }} Questions)
+      </h2>
+
+      <div class="form-group" *ngFor="let obj of questions; let i = index">
+        <label [for]="'q' + obj.id">{{ obj.id + ". " + obj.question }}</label>
+        <div class="form-group">
+          <select [id]="'q' + obj.id" [formControlName]="'q' + obj.id">
+            <option value="">-- Select an Option --</option>
+            <ng-container *ngFor="let option of obj.options">
+              <option [value]="option">{{ option }}</option>
+            </ng-container>
+          </select>
+        </div>
+      </div>
+    </div>
+    <button type="submit">Submit Assessment</button>
+  </form>
+
+  <div *ngIf="!(assessmentForm && questions?.length)">Loading questions…</div>
+</div>
