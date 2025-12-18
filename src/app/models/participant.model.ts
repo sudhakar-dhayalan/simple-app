@@ -6,4 +6,5 @@ export interface Participant {
   profession?: string;
   company?: string;
   score: number;
+  totalScore: number;
 }

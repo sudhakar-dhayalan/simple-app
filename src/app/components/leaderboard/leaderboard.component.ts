@@ -11,7 +11,6 @@ import { AssessmentService } from '../../services/assessment.service';
 export class LeaderboardComponent implements OnInit {
   entries: Participant[] = [];
   email: string | null = null;
-  totalMarks: number = 0;
 
   constructor(
     private assessmentService: AssessmentService,
@@ -22,7 +21,6 @@ export class LeaderboardComponent implements OnInit {
     // Try to read email from navigation state (not visible in URL)
     const nav = this.router.getCurrentNavigation();
     const stateEmail = nav?.extras?.state?.['email'] || (history && (history.state as any)?.email);
-    const totalMarks = nav?.extras?.state?.['totalMarks'] || (history && (history.state as any)?.totalMarks);
 
     if (stateEmail) {
       this.email = stateEmail as string;
@@ -31,19 +29,17 @@ export class LeaderboardComponent implements OnInit {
     }
 
     // Final fallback: try shared state in the service (also persisted to localStorage)
-    const svcDetail = this.assessmentService.getLastAssessmentPersonDetailValue();
+    const svcDetail = this.assessmentService.getEmailOfLastAssessmentPersonValue();
     if (svcDetail && svcDetail.email) {
       this.email = svcDetail.email;
-      this.totalMarks = svcDetail.totalMarks ?? 0;
       this.loadLeaderboard(this.email);
       return;
     }
 
     // As an extra measure, subscribe to changes in case the service is set later
-    this.assessmentService.getLastAssessmentPersonDetail$().subscribe((detail) => {
+    this.assessmentService.getEmailOfLastAssessmentPerson$().subscribe((detail) => {
       if (detail && detail.email) {
         this.email = detail.email;
-        this.totalMarks = detail.totalMarks ?? 0;
         this.loadLeaderboard(this.email);
       }
     });

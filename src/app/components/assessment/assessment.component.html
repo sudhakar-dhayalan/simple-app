@@ -17,11 +17,6 @@
           formControlName="userName"
           required
         />
-        <div class="debug" *ngIf="assessmentForm?.get('userName') as uc">
-          <small *ngIf="uc.invalid && (uc.touched || uc.dirty)"
-            >Invalid: {{ uc.errors | json }} — value: "{{ uc.value }}"</small
-          >
-        </div>
       </div>
       <div class="form-group">
         <label for="email">📧 Email ID:</label>
@@ -76,7 +71,7 @@
         </div>
       </div>
     </div>
-    <button type="submit">Submit Assessment</button>
+    <button type="submit" class="button">Submit Assessment</button>
   </form>
 
   <div *ngIf="!(assessmentForm && questions?.length)">Loading questions…</div>

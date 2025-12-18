@@ -159,18 +159,19 @@ export class AssessmentComponent implements OnInit {
       }
     }
 
+    value.totalScore = this.questions ? this.questions.length : 0;
+
     this.finalScore = score;
     const { contact, profession, company, email, userName, ...rest } = value;
 
-    const payload: Participant = { userName, contact, profession, company, email, score };
+    const payload: Participant = { userName, contact, profession, company, email, score, totalScore: value.totalScore };
 
     this.service.submitAssessment(payload).subscribe((response) => {
-      const totalMarks = this.questions ? this.questions.length : 0;
-      // persist the last-submitted person's details (email + totalMarks) in the service so it can be recovered later
-      this.service.setLastAssessmentPersonDetail(payload.email ? payload.email : null, score);
+      // persist the last-submitted person's details in the service so it can be recovered later
+      this.service.setEmailOfLastAssessmentPerson(payload.email ? payload.email : null);
 
       // navigate without putting the email in the URL by using router state
-      this.router.navigate(['/leaderboard'], { state: { email: payload.email, totalMarks } });
+      this.router.navigate(['/leaderboard'], { state: { email: payload.email } });
     });
   }
 }

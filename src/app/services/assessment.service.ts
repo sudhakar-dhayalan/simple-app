@@ -10,14 +10,14 @@ export class AssessmentService {
     ? environment.apiBaseUrl + '/assessment'
     : '';
 
-  // store last submitted person's details (email + totalMarks) in a BehaviorSubject and persist to localStorage
+  // store last submitted person's details (email) in a BehaviorSubject and persist to localStorage
   private readonly LAST_PERSON_KEY = 'assessment:lastPersonDetail';
-  private lastPersonSubject: BehaviorSubject<{ email: string; totalMarks: number } | null>;
+  private lastPersonSubject: BehaviorSubject<{ email: string } | null>;
 
   constructor(private http: HttpClient) {
     const raw = localStorage.getItem(this.LAST_PERSON_KEY);
-    const initial = raw ? (JSON.parse(raw) as { email: string; totalMarks: number }) : null;
-    this.lastPersonSubject = new BehaviorSubject<{ email: string; totalMarks: number } | null>(initial);
+    const initial = raw ? (JSON.parse(raw) as { email: string }) : null;
+    this.lastPersonSubject = new BehaviorSubject<{ email: string } | null>(initial);
   }
 
   submitAssessment(payload: any): Observable<any> {
@@ -36,9 +36,9 @@ export class AssessmentService {
   }
 
   // Shared state helpers
-  setLastAssessmentPersonDetail(email: string | null, totalMarks: number | null = null): void {
+  setEmailOfLastAssessmentPerson(email: string | null ): void {
     if (email) {
-      const value = { email, totalMarks: totalMarks ?? 0 };
+      const value = { email };
       localStorage.setItem(this.LAST_PERSON_KEY, JSON.stringify(value));
       this.lastPersonSubject.next(value);
     } else {
@@ -47,11 +47,11 @@ export class AssessmentService {
     }
   }
 
-  getLastAssessmentPersonDetailValue(): { email: string; totalMarks: number } | null {
+  getEmailOfLastAssessmentPersonValue(): { email: string } | null {
     return this.lastPersonSubject.value;
   }
 
-  getLastAssessmentPersonDetail$(): Observable<{ email: string; totalMarks: number } | null> {
+  getEmailOfLastAssessmentPerson$(): Observable<{ email: string } | null> {
     return this.lastPersonSubject.asObservable();
   }
 }
